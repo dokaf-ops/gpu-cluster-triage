@@ -2,19 +2,31 @@
 
 import argparse
 import sys
+from pathlib import Path
+from gpu_cluster_triage.nccl_watchdog import analyze_stalled_ranks, parse_files
 
 
 def cmd_nccl_watchdog(args: argparse.Namespace) -> int:
     """NCCL watchdog-timeout stalled-rank correlation."""
-    sys.stderr.write("Error: 'nccl-watchdog' subcommand is not yet implemented.
-")
-    return 1
+    paths = []
+    if args.log_file:
+        paths.append(args.log_file)
+    if hasattr(args, "files") and args.files:
+        paths.extend(args.files)
+
+    if not paths:
+        sys.stderr.write("Error: Please provide a log file via --log-file PATH or positional arguments.\n")
+        return 1
+
+    rank_records = parse_files(paths)
+    result = analyze_stalled_ranks(rank_records)
+    print(result.formatted_report())
+    return 0
 
 
 def cmd_xid_drain_requeue(args: argparse.Namespace) -> int:
     """Xid/ECC drain-requeue triage."""
-    sys.stderr.write("Error: 'xid-triage' subcommand is not yet implemented.
-")
+    sys.stderr.write("Error: 'xid-triage' subcommand is not yet implemented.\n")
     return 1
 
 
@@ -32,8 +44,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     nccl_parser.add_argument(
         "--log-file",
-        help="Path to training or NCCL log file",
+        help="Path to training or NCCL log file or directory",
         default=None,
+    )
+    nccl_parser.add_argument(
+        "files",
+        nargs="*",
+        help="Optional additional log file(s) or directory paths",
+        default=[],
     )
     nccl_parser.set_defaults(func=cmd_nccl_watchdog)
 
