@@ -3,7 +3,8 @@
 import argparse
 import sys
 from pathlib import Path
-from gpu_cluster_triage.nccl_watchdog import analyze_stalled_ranks, parse_files
+from gpu_cluster_triage.nccl_watchdog import analyze_stalled_ranks, parse_files as parse_nccl_files
+from gpu_cluster_triage.xid_classifier import parse_files as parse_xid_files
 
 
 def cmd_nccl_watchdog(args: argparse.Namespace) -> int:
@@ -18,7 +19,7 @@ def cmd_nccl_watchdog(args: argparse.Namespace) -> int:
         sys.stderr.write("Error: Please provide a log file via --log-file PATH or positional arguments.\n")
         return 1
 
-    rank_records = parse_files(paths)
+    rank_records = parse_nccl_files(paths)
     result = analyze_stalled_ranks(rank_records)
     print(result.formatted_report())
     return 0
@@ -26,8 +27,19 @@ def cmd_nccl_watchdog(args: argparse.Namespace) -> int:
 
 def cmd_xid_drain_requeue(args: argparse.Namespace) -> int:
     """Xid/ECC drain-requeue triage."""
-    sys.stderr.write("Error: 'xid-triage' subcommand is not yet implemented.\n")
-    return 1
+    paths = []
+    if args.log_file:
+        paths.append(args.log_file)
+    if hasattr(args, "files") and args.files:
+        paths.extend(args.files)
+
+    if not paths:
+        sys.stderr.write("Error: Please provide a log file via --log-file PATH or positional arguments.\n")
+        return 1
+
+    result = parse_xid_files(paths)
+    print(result.formatted_report())
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -63,6 +75,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--log-file",
         help="Path to dmesg, syslog, or DCGM log file",
         default=None,
+    )
+    xid_parser.add_argument(
+        "files",
+        nargs="*",
+        help="Optional additional log file(s) or directory paths",
+        default=[],
     )
     xid_parser.set_defaults(func=cmd_xid_drain_requeue)
 

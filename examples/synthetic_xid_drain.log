@@ -1,0 +1,13 @@
+# SYNTHETIC TEST LOG - gpu-cluster-triage
+# TRUTHFULNESS NOTICE: This log file contains purely synthetic test data generated
+# for verifying Xid and ECC node failure triage. It does not represent any real cluster,
+# employer, customer, or production workload.
+# Scenario: Uncontained Double-Bit ECC error and fatal Xid during distributed training.
+
+[12042.112001] NVRM: Xid (PCI:0000:07:00.0): 48, pid=81923, Double Bit ECC Error
+[12042.112045] nvidia 0000:07:00.0: [NVRM] Uncorrectable Error: Double Bit ECC error detected at address 0x00000007e1200000
+[12042.112102] NVRM: Xid (PCI:0000:07:00.0): 95, pid=81923, Uncontained ECC error
+[12042.112150] nvidia 0000:07:00.0: [NVRM] Dynamic page retirement failed: retirement table full
+[12042.112200] NVRM: Xid (PCI:0000:07:00.0): 64, pid=81923, Page Retirement failed
+[12042.112310] DCGM_FR_ECC_DBE: Uncorrectable double-bit ECC error detected on GPU 2 (PCI:0000:07:00.0)
+[12042.112400] nvidia-smi: Volatile Uncorrectable Errors: 1

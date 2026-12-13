@@ -27,6 +27,30 @@ class TestCLI(unittest.TestCase):
         ret = main(["nccl-watchdog", "--log-file", example_path])
         self.assertEqual(ret, 0)
 
+    def test_xid_triage_missing_args(self):
+        ret = main(["xid-triage"])
+        self.assertEqual(ret, 1)
+
+    def test_xid_triage_drain_example(self):
+        example_path = "examples/synthetic_xid_drain.log"
+        ret = main(["xid-triage", "--log-file", example_path])
+        self.assertEqual(ret, 0)
+
+    def test_xid_triage_monitor_example(self):
+        example_path = "examples/synthetic_xid_monitor.log"
+        ret = main(["xid-triage", "--log-file", example_path])
+        self.assertEqual(ret, 0)
+
+    def test_xid_triage_requeue_example(self):
+        example_path = "examples/synthetic_xid_requeue.log"
+        ret = main(["xid-triage", "--log-file", example_path])
+        self.assertEqual(ret, 0)
+
+    def test_xid_triage_positional_args(self):
+        example_path = "examples/synthetic_xid_drain.log"
+        ret = main(["xid-triage", example_path])
+        self.assertEqual(ret, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

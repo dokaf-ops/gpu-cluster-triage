@@ -1,0 +1,14 @@
+# SYNTHETIC TEST LOG - gpu-cluster-triage
+# TRUTHFULNESS NOTICE: This log file contains purely synthetic test data generated
+# for verifying Xid and ECC node failure triage. It does not represent any real cluster,
+# employer, customer, or production workload.
+# Scenario: Transient PCIe bus reset followed by clean GPU reset and passed DCGM Level 3 diagnostics.
+
+[15200.010010] nvidia 0000:41:00.0: Initiating secondary bus reset on GPU 4
+[15200.450120] nvidia-smi --gpu-reset: GPU reset successful on all 8 devices
+[15200.450200] dmesg: GPU 0000:41:00.0 reset completed successfully
+[15205.100000] DCGM diagnostic: Level 3 diagnostic run started
+[15215.300000] DCGM diagnostic: Passed (level 3 comprehensive burn-in and memory test)
+[15215.300100] nvidia 0000:41:00.0: All diagnostic tests passed. No errors found.
+[15215.300200] nvidia-smi: Volatile Uncorrectable Errors: 0
+[15215.300250] nvidia-smi: Pending page retirement: NO

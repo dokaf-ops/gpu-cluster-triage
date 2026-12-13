@@ -1,0 +1,14 @@
+# SYNTHETIC TEST LOG - gpu-cluster-triage
+# TRUTHFULNESS NOTICE: This log file contains purely synthetic test data generated
+# for verifying Xid and ECC node failure triage. It does not represent any real cluster,
+# employer, customer, or production workload.
+# Scenario: Isolated Correctable Single-Bit ECC error with successful dynamic page retirement.
+
+[8412.301010] NVRM: Xid (PCI:0000:0f:00.0): 92, pid=41200, High single-bit ECC error rate
+[8412.301050] nvidia 0000:0f:00.0: [NVRM] Single Bit ECC error detected at address 0x00000005a0340000
+[8412.301100] nvidia 0000:0f:00.0: [NVRM] Dynamic page retirement: page 0x00000005a0340000 successfully retired.
+[8412.301150] NVRM: Xid (PCI:0000:0f:00.0): 94, pid=41200, Contained ECC error
+[8412.301200] DCGM_FR_ECC_SBE: Correctable single-bit ECC error detected on GPU 3 (PCI:0000:0f:00.0)
+[8412.301250] nvidia-smi: Aggregate Correctable Errors: 3
+[8412.301260] nvidia-smi: Volatile Uncorrectable Errors: 0
+[8412.301270] nvidia 0000:0f:00.0: [NVRM] Pending page retirement: 0 pages
