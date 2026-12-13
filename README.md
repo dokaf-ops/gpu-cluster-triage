@@ -48,11 +48,22 @@ gpu-cluster-triage xid-triage --log-file examples/synthetic_xid_requeue.log
 gpu-cluster-triage xid-triage examples/synthetic_xid_drain.log
 ```
 
+## Evidence-Backed Documentation & Runbook Guides
+
+Operational runbooks from Derek Okafor's cluster operations practice have been converted into evidence-backed documentation living in [`docs/`](docs/):
+
+- **[NCCL Collective Timeout Triage and Stalled-Rank Localization](docs/nccl-collective-timeout-triage.md)**:
+  Detailed mapping from the collective hang runbook to `gpu_cluster_triage.nccl_watchdog` functions, conviction logic, and synthetic example bundles.
+- **[GPU Failure Classification and Drain Decision Guide](docs/xid-ecc-drain.md)**:
+  Detailed mapping from the Xid/ECC drain runbook to `gpu_cluster_triage.xid_classifier` recommendation logic, post-reset DCGM validation, and synthetic test scenarios.
+- **[Documentation Overview](docs/README.md)**:
+  Architecture and evidence-backed testing standards for the v0.1 release.
+
 ## Synthetic Example Bundles
 
 All example bundles in `examples/` contain **strictly synthetic test data** created solely for automated testing and CLI demonstration. They do not originate from or validate against any real production cluster, vendor, employer, or customer.
 
-## v0.1 Scope
+## v0.1 Scope & Boundaries
 
 - **Log-Based Analysis**: Operates strictly on provided log files and standard diagnostic outputs (dmesg, syslog, NCCL debug traces, DCGM).
 - **Evidence-Based Recommendations**: Generates structured, evidence-backed summaries for human operator decision-making citing exact log lines.
